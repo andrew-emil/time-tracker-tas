@@ -369,4 +369,36 @@ describe('Fastify API routes & contracts', () => {
 
     await app.close();
   });
+
+  it('allows CORS preflight PATCH and approves time entry for admin', async () => {
+    const app = await buildApp({
+      corsOrigin: 'http://localhost:3000',
+      deps: createTestDeps(),
+    });
+
+    const preflightRes = await app.inject({
+      method: 'OPTIONS',
+      url: `/time-entries/${SAMPLE_ENTRY_ID}/approve`,
+      headers: {
+        origin: 'http://localhost:3000',
+        'access-control-request-method': 'PATCH',
+        'access-control-request-headers': 'authorization,content-type',
+      },
+    });
+    expect(preflightRes.statusCode).toBe(204);
+    expect(preflightRes.headers['access-control-allow-methods']).toContain('PATCH');
+
+    const approveRes = await app.inject({
+      method: 'PATCH',
+      url: `/time-entries/${SAMPLE_ENTRY_ID}/approve`,
+      headers: {
+        origin: 'http://localhost:3000',
+        authorization: 'Bearer admin-token',
+      },
+    });
+    expect(approveRes.statusCode).toBe(200);
+    expect(approveRes.json().data.status).toBe('approved');
+
+    await app.close();
+  });
 });

@@ -52,6 +52,8 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   await fastify.register(cors, {
     origin: corsOrigin,
+    methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
     exposedHeaders: ['Content-Disposition', 'X-Export-Storage-Path'],
   });
