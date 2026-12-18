@@ -224,7 +224,7 @@ function TimeEntriesPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[860px] border-collapse text-left">
+            <table className="w-full min-w-215 border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-200/80 bg-slate-50/70 text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
                   <th className="px-4 py-3">Employee</th>
@@ -330,7 +330,7 @@ function TimeEntriesPage() {
                             {entry.correction_note ? (
                               <p
                                 title={entry.correction_note}
-                                className="mt-1 max-w-[180px] truncate text-[11px] text-slate-500 dark:text-slate-400"
+                                className="mt-1 max-w-45 truncate text-[11px] text-slate-500 dark:text-slate-400"
                               >
                                 {entry.correction_note}
                               </p>
